@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Born to Med</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6f2;
+      color: #182e30;
+      font:
+        16px/1.7 Arial,
+        sans-serif;
+      --a: #08695e;
+      --b: #d6f699;
+    }
+    body.dev {
+      --a: #483793;
+      --b: #ede2ff;
+      background: #f4f4fa;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #ddd;
+    }
+    nav,
+    main {
+      max-width: 1090px;
+      margin: auto;
+      padding: 18px 24px;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    strong {
+      font-size: 26px;
+      color: var(--a);
+    }
+    button,
+    select {
+      cursor: pointer;
+      font: inherit;
+      font-weight: bold;
+      border: 1px solid #dce2df;
+      color: inherit;
+      background: white;
+      border-radius: 13px;
+      padding: 9px 16px;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: var(--a);
+      box-shadow: 0 2px 9px #0001;
+    }
+    .primary,
+    .sel {
+      background: var(--a);
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    section,
+    aside {
+      background: white;
+      border: 1px solid #dfe5df;
+      border-radius: 23px;
+      padding: 22px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 6px 0 14px;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+    }
+    small,
+    .sub {
+      color: #526666;
+      font-size: 14px;
+    }
+    .hero {
+      background: var(--a);
+      color: white;
+      border-radius: 18px;
+      text-align: center;
+      padding: 26px 14px;
+      margin: 16px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h2 {
+      font-size: clamp(24px, 4vw, 37px);
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+      margin: 12px 0;
+    }
+    .hero button {
+      background: var(--b);
+      color: #152732;
+      border: none;
+    }
+    .wave {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 46px;
+    }
+    .wave i {
+      background: var(--b);
+      width: 4px;
+      border-radius: 5px;
+    }
+    .list {
+      max-height: 490px;
+      overflow: auto;
+    }
+    .list button {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 15px;
+    }
+    .list span {
+      margin-right: auto;
+      font-size: 13px;
+    }
+    .list b {
+      font: 14px monospace;
+    }
+    .list .active,
+    .soft {
+      background: #edf3ef;
+      color: var(--a);
+    }
+    progress {
+      width: 100%;
+      accent-color: var(--a);
+      height: 10px;
+    }
+    textarea {
+      font: 18px/1.5 monospace;
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #adbdbd;
+      border-radius: 12px;
+      resize: vertical;
+      margin: 12px 0;
+    }
+    audio {
+      width: 100%;
+    }
+    details,
+    .soft {
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    .answer {
+      font: bold 22px/1.6 Arial;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    #grades button {
+      flex: 1;
+      font-size: 15px;
+      padding: 10px 6px;
+    }
+    #grades button:first-child {
+      color: #ac3726;
+    }
+    #grades button:last-child {
+      background: var(--b);
+    }
+    #msg {
+      color: #8c4129;
+    }
+    button.live {
+      background: #a72e29;
+      color: white;
+    }
+    .top {
+      margin: 10px 0 17px;
+    }
+    @media (max-width: 760px) {
+      article {
+        display: block;
+      }
+      aside {
+        margin-top: 14px;
+      }
+      nav,
+      main {
+        padding: 12px;
+      }
+      section,
+      aside {
+        padding: 14px;
+      }
+      button,
+      select {
+        font-size: 14px;
+        padding: 9px 11px;
+      }
+      .hero {
+        padding: 18px 9px;
+      }
+      .list {
+        max-height: none;
+      }
+      strong {
+        font-size: 22px;
+      }
+    }
+    body {
+      --a: #163f54;
+      --b: #8df1d2;
+      background: #f1f5f6;
+      color: #18384a;
+    }
+    strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    button {
+      font-size: 15px;
+    }
+    #tabs {
+      display: flex;
+      gap: 8px;
+      margin: 6px 0 20px;
+    }
+    #tabs button {
+      flex: 1;
+    }
+    a {
+      color: #07665d;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      display: block;
+      overflow-wrap: anywhere;
+      margin: 7px 0;
+    }
+    section,
+    aside {
+      min-width: 0;
+    }
+    .hero {
+      text-align: right;
+      background: linear-gradient(120deg, #0d5861, #13384f);
+      padding: 26px;
+    }
+    .hero h2 {
+      font-size: clamp(21px, 3vw, 29px);
+      line-height: 1.6;
+      text-align: start;
+    }
+    .hero small {
+      color: var(--b);
+    }
+    .hero svg {
+      float: left;
+      width: 82px;
+    }
+    .soft {
+      background: #e7f5ef;
+    }
+    .answer {
+      font-size: 19px;
+    }
+    .list button {
+      margin: 5px 0;
+    }
+    label {
+      display: block;
+      padding: 5px;
+    }
+    input {
+      accent-color: var(--a);
+    }
+    footer {
+      padding: 24px 6px;
+    }
+    .guide {
+      margin-bottom: 16px;
+      background: white;
+    }
+    #grades button {
+      min-width: 70px;
+    }
+    summary {
+      font-weight: bold;
+    }
+    #tabs .sel {
+      box-shadow: 0 4px 8px #223c501f;
+    }
+    #response:empty {
+      display: none;
+    }
+    #response {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 600px) {
+      #tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero {
+        padding: 17px;
+      }
+      .hero svg {
+        width: 56px;
+      }
+      nav small {
+        display: none;
+      }
+    }</style
+  ><link rel="stylesheet" href="theme.css" /><link
+    rel="preload"
+    href="cover.webp"
+    as="image"
+  />
+  <header>
+    <nav>
+      <strong
+        ><svg width="38" height="38" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="12" fill="#153d53" />
+          <path
+            d="M4 21H12L16 10L22 30L27 16L30 21H36"
+            stroke="#8df1d2"
+            stroke-width="3"
+            fill="none"
+          /></svg
+        >Born to Med</strong
+      ><small>دفتر دراسة الطب</small
+      ><button id="due" onclick="review()"></button>
+    </nav>
+  </header>
+  <main>
+    <div id="tabs"></div>
+    <div id="root"></div>
+    <footer class="sub">
+      تدريبات تعليمية مستقلة وليست أسئلة امتحانات رسمية أو إرشادات لعلاج المرضى.
+      التقدم محفوظ في هذا المتصفح فقط. راجع الجهة الرسمية قبل التقديم.
+    </footer>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</html>
